@@ -3,17 +3,19 @@
 * Die heruntergeladene ZIP-Datei entpacken
 * Die Unterordner **bin** und **lib** sind zur Systemumgebungsvariablen **Path** hinzuzufügen. Unter Windows 7:
  * **Start**
- * Im Suchfeld "**Systemumgebungsvariablen**" eingben (ohne Anführungszeichen)
+ * Im Suchfeld **Systemumgebungsvariablen** eingben
  * [Enter]
  * Unter **Erweitert** auf **Umgebungsvariablen...** klicken
  * Die Systemvariable **Path** bearbeiten
- * Die Pfade von **bin** und **lib** getrennt durch ein Semikolon an den Wert der Variablen anhängen.
+ * Die Pfade von **bin** und **lib** getrennt durch ein Semikolon an den Wert der Variablen anhängen:
+   ![Virtuoso zur Path-Variablen hinzufügen](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_path.png)
 * Die Kommandozeile als Administrator öffnen. Unter Windows 7:
  * **Start**
- * Im Suchfeld "**cmd**" eingeben (ohne Anführungszeichen)
+ * Im Suchfeld **cmd** eingeben
  * [Strg]+[Shift]+[Enter] 
 * Da Virtuoso zur Path-Variablen hinzugefügt wurden ist, kann der Virtuoso-Service aus jedem Ordner gestartet werden.
-* Um sicherzustellen, ob Virtuoso gefunden wird, kann der Befehl `virtuoso-t -?` ausgeführt werden.
+* Um sicherzustellen, ob Virtuoso gefunden wird, kann der Befehl `virtuoso-t -?` ausgeführt werden:
+  ![Virtuoso testen](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_verify.png)
 * Im Unterverzeichnis database ist die Kofigurationsdatei **virtuoso.ini** zu finden. Insbesondere ist später der Eintrag **DirsAllowed** im Abschnitt **[Parameters]** wichtig.
 * In der Konsole zum Unterverzeichnis **database** wechseln.
 * Den Virtuoso-Service mit `virtuoso-t +service create +instance "TheService" +configfile virtuoso.ini` erstellen.
@@ -21,9 +23,10 @@
 * Nützlich sind weiterhin die Befehle `virtuoso-t +service list` zum Auflisten der erstellten Services und `virtuoso-t +service stop +instance "TheInstance"` zum stoppen des Service.
 * Der erstellte Service wird nun automatisch bei jedem Windows-Start mitgestartet. Folgende Anleitung zeigt, wie das verhindert wird:
  * **Start**
- * Im Suchfeld "**msconfig**" eingben (ohne Anführungszeichen)
+ * Im Suchfeld **msconfig** eingben
  * [Enter]
- * Unter **Dienste** nach dem erstellten Service suchen und den Haken entfernen.
+ * Unter **Dienste** nach dem erstellten Service suchen und den Haken entfernen:
+   ![AUtostart von Virtuoso-Service verhindern](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_autostart.png)
 * Nach dem Start des Services ist er über das Webinterface [http://localhost:8890/conductor/](http://localhost:8890/conductor/) erreichbar. Der Stanardlogin ist Benutzername **dba**, Passwort **dba**.
 * Die Konfiguration, mit der der Service gestartet wurde, kann unter **System Admin > Parameters** eingesehen werden. Unter anderem ist der Pfad zur Konfigurationsdatei angegeben.
 
@@ -36,7 +39,8 @@
 * Wir wollen einen Graph aus einer RDF-Datei erstellen.
 * Zu **Linked Data > Quad Store Upload** wechseln.
 * **Wichtig**: Nur wenn **Create graph explicitly** ausgewählt ist, kann der Graph mit Erfurt abgefragt werden.
-* Die **Resource URL** http://njh.me/foaf.rdf und die **Named Graph IRI** http://localhost:8890/foaf eingeben und auf **Upload** klicken.
+* Die **Resource URL** http://njh.me/foaf.rdf und die **Named Graph IRI** http://localhost:8890/foaf eingeben und auf **Upload** klicken:
+  ![Virtuoso Graph hochladen](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_upload.png)
 * Unter **Linked Data > Graphs > Graphs** sollte nun http://localhost:8890/foaf mit aufgeführt sein.
 
 #ODBC Konfigurieren
@@ -44,6 +48,7 @@
 * Im Unterverzeichnis **lib** des Virtuoso-Ordners befindet sich der ODBC-Treiber
 * In der Konsole (als Administrator gestartet!) kann der ODBC-Treiber mit dem Befehl `regsvr32 virtodbc.dll `registriert werden.
 * Nach erfolgreicher Registrierung des Treibers wird folgende Messagebox angezeigt:
+  ![Registrieren des ODBC-Treibers](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_odbcdriver.png)
 * Erfurt greift über eine benannte Datenquelle auf Virtuoso zu.
 * Für das Einrichten der Datenquelle muss das [Client Connectivity Toolkit](http://download.openlinksw.com/downwiz/final.vsp?pfam=2&pform=26&pcat=51&prod=virtuoso-connect-psnl&os=x86_64-generic-win-64&os2=x86_64-generic-win-64&xpfam=virtuoso&xpform=personal&xpcat=connect&xos=x86_64-generic-win-64&release-dbms=7.1-virt71) installiert werden. 
 * Es muss darauf geachtet werden, dass eine 32 Bit-Anwendung einen 32 Bit-ODBC-Treiber und analog eine 64 Bit-Anwendung einen 64 Bit-ODBC-Treiber benötigt. Andernfalls sollte eine Fehlermeldung wie
@@ -55,6 +60,8 @@ angezigt werden.
  * Bei einer 64 Bit-Anwendung ist **c:\windows\System32\odbcad32.exe** zu starten.
 * Hinzufügen der Datenquelle VOS
  * Als Treiber ist **Virtuoso (Open Source)** zu wählen
- * Bei Name "**VOS**" (ohne Anführungszeichen) eingeben
- * und bei Server **localhost:1111**.
+ * Bei Name **VOS** eingeben
+ * und bei Server **localhost:1111**
+
+   ![Virtuoso ODBC](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_odbc.png)
  * Anschließend kann die Verbindung geprüft werden, indem ein Haken bei **Connect to the Virtuoso Server to obtain default settings for the additional configuration options** gesetzt wird. Standard Login ist Benutzername **dba** und Passwort **dba**.
