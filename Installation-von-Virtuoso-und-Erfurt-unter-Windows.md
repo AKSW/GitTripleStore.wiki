@@ -63,3 +63,41 @@ angezeigt werden.
  * und bei Server **localhost:1111**
    ![Virtuoso ODBC](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_odbc.png)
  * Anschließend kann die Verbindung geprüft werden, indem ein Haken bei **Connect to the Virtuoso Server to obtain default settings for the additional configuration options** gesetzt wird. Standard Login ist Benutzername **dba** und Passwort **dba**.
+
+#Testen der Verbindung mit PHP
+* Sicherstellen, dass der Virtuoso-Service gestartet ist
+* Die Datenquelle **VOS** wurde angelegt und die 32 Bit- bzw. 64 Bit-Version beachtet.
+* Der Graph _http://localhost:8890/foaf_ wurde mit **Create graph explicitly** angelegt.
+* Mit folgendem PHP-Skript werden alle Graphen von **VOS** aufgelistet, die auch Erfurt abfragen kann.
+
+		<?php
+		if (!extension_loaded('odbc')) {
+			throw new Exception('ODBC extension not loaded.');
+		}
+
+		$connection = odbc_connect('VOS', 'dba', 'dba');
+		if (!$connection) {
+			throw new Exception('Unable to connect: ' . odbc_errormsg());
+		}
+
+		$query = 'SELECT ID_TO_IRI(REC_GRAPH_IID) AS GRAPH FROM DB.DBA.RDF_EXPLICITLY_CREATED_GRAPH';
+		$result = odbc_exec($connection, $query);
+		if ($result == false) {
+			$error = odbc_errormsg($connection);
+			throw new Exception('Unable to exec sql query: ' . $error);
+		}
+
+		?>
+		<h1>Explicitly Created Graphs</h1>
+		<ul>
+		<?php while (odbc_fetch_row($result)): ?>
+			<?php $graph = odbc_result($result, 1); ?>
+			<li><?php echo $graph ?></li>
+		<?php endwhile; ?>
+		</ul>
+
+		<?php
+		odbc_close($connection);
+
+Die Ausgabe sollte wie folgt aussehen:
+![Ausgabe des Skripts](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_list_graphs.png)
