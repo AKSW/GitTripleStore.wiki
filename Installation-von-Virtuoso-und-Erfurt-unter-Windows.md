@@ -203,3 +203,4 @@ Die Ausgabe sollte wie folgt aussehen:
 * Im Verzeichnis **erfurt-test** ist das Unterverzeichnis **cache** anzulegen, das Erfurt benötigt.
 * Die Ausgabe sollte wie folgt aussehen:
   ![Ausgabe der Beispielanwendung](https://github.com/AKSW/GitTripleStore/blob/master/wiki/erfurt_testapp.png)
+* **Abschließender Hinweis zum Umgang mit Dateien**: Bei der Fehlermeldung _Access to XXX is denied due to access control in ini file_ ist die Einstellung für **DirsAllowed** in der **virtuoso.ini** unterhalb des Abschnitts **[Parameters]** zu prüfen. Hier wird eine Komma-getrennte Liste von Verzeichnissen angegeben, auf die Virtuoso Zugriff hat. Es wird empfohlen die Pfade mit Backslash `\` und nicht mit Slash `/` sowie ohne Doublequotes `"..."`. anzugeben.
