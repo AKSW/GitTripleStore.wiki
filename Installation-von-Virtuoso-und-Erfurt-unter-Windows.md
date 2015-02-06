@@ -101,3 +101,105 @@ angezeigt werden.
 
 Die Ausgabe sollte wie folgt aussehen:
 ![Ausgabe des Skripts](https://github.com/AKSW/GitTripleStore/blob/master/wiki/virtuoso_list_graphs.png)
+
+#Composer installieren
+* Composer verwaltet Abhängigkeiten für PHP-Anwendungen.
+* Download des [Composer-Installers](https://getcomposer.org/Composer-Setup.exe)
+* Der Installer fügt Composer automatisch zur Path-Variablen hinzu, deswegen kann Composer aus jedem Verzeichnis aus gestartet werden.
+
+#Beispielanwendung mit Erfurt
+* In der Beispielanwendung sollen alle explizit erstellten Graphen mit Erfurt abgefragt und ausgegeben werden.
+* Dazu ist das Verzeichnis **erfurt-test** anzulegen.
+* Für Composer muss darin die Datei **composer.json** erstellt werden, in der alle Abhängigkeiten der Anwendung definiert sind.
+* Die Beispielanwendung basiert auf Erfurt und Erfurt wiederum auf dem Zend Framework 1 (ZF1).
+* Normalerweise kann Composer Abhängigkeiten von Bibliotheken zu anderen Komponenten auflösen, allerdings wird Erfurt nicht als Composer-Paket angeboten. Deswegen muss die Abhängigkeit zu ZF1 explizit angegeben werden.
+* In der **composer.json** ist folgende Zeilen kopieren:
+
+		{
+			"repositories": [
+				{
+					"type": "package",
+					"package": {
+						"name": "erfurt/erfurt",
+						"version": "1.0.0",
+						"source": {
+							"type": "svn",
+							"url": "https://github.com/AKSW/Erfurt",
+							"reference": "trunk/library/Erfurt"
+						}
+					}
+				}
+			],
+			"require": {
+				"zendframework/zendframework1" : "1.12.*",
+				"erfurt/erfurt": "1.0.0"
+			},
+			"autoload": {
+				"classmap": ["vendor/erfurt/erfurt", "vendor/zendframework/zendframework1/library/Zend"]
+			},
+			"include-path": ["vendor/erfurt", "vendor/zendframework/zendframework1/library"]
+		}
+
+* Weil Erfurt nicht als Composer-Paket verwaltet wird, wird als _type_ _package_ angegeben.
+* Erfurt wird mit Git versioniert. Die benötigten Dateien befinden sich im Repository unter **library/Erfurt**. Composer kann jedoch nicht Unterverzeichnisse klonen (Git Sparse Checkout). GitHub bietet aber auch einen gespiegelten SVN-Zugriff auf das Repository und bei SVN ist es möglich Unterverzeichniss anzugeben. Deswegen wird aus dem SVN-Repository ausgecheckt, auch wenn ein Git Repository vorhanden ist.
+* Für den Checkout mit SVN wird ein Kommandozeilen-SVN-Client benötigt, wie den [SilkSVN Windows Client](https://sliksvn.com/download/). Zum Testen kann in der Konsole `svn --version` ausgeführt werden.
+* Konsole starten und in das Verzeichnis **erfurt-test** wechseln.
+* Den Befehl `composer install` ausführen. Composer lädt damit alle Abhängikeiten im Unterverzeichnis **vendor** herunter und baut den Autoloader.
+* Die Beispielanwendung besteht nur aus einem Skript **graphs.php** im Verzeichnis **erfurt-test**.
+* Für das automatische Laden aller Abhängigkeiten genügt folgende Zeile in **graphs.php**
+
+		require_once __DIR__.'./vendor/autoload.php';
+
+* Danach kann eine Instanz der Erfurt-Anwendung erstellt werden und als Backend die Virtuoso-Datenquelle VOS angegeben werden:
+
+		$erfurt = \Erfurt_App::getInstance();
+		$erfurt->loadConfig(
+			new \Zend_Config(
+				array(
+					'store' => array(
+						'backend' => 'virtuoso',
+						'virtuoso' => array(
+							'dsn' => 'VOS',
+							'username' => 'dba',
+							'password' => 'dba'
+						)
+					)
+				)
+			)
+		);
+		$erfurt->authenticate('dba', 'dba');
+		$store = $erfurt->getStore(); // Virtuoso
+
+* Auf dem Store (hier Virtuoso-Store) kann dann mit `getAvailableModels()` die explizit erstellten Graphen abfragen und ausgeben:
+
+		$graphs = $store->getAvailableModels();
+		echo '<pre>' . var_dump($graphs) . '</pre>';
+
+* Die gesamte **graphs.php** sieht wie folgt aus:
+
+		<?php
+		require_once __DIR__.'./vendor/autoload.php';
+		
+		$erfurt = \Erfurt_App::getInstance();
+		$erfurt->loadConfig(
+			new \Zend_Config(
+				array(
+					'store' => array(
+						'backend' => 'virtuoso',
+						'virtuoso' => array(
+							'dsn' => 'VOS',
+							'username' => 'dba',
+							'password' => 'dba'
+						)
+					)
+				)
+			)
+		);
+		$erfurt->authenticate('dba', 'dba');
+		$store = $erfurt->getStore();
+		$graphs = $store->getAvailableModels();
+		echo '<pre>' . var_dump($graphs) . '</pre>';
+
+* Im Verzeichnis **erfurt-test** ist das Unterverzeichnis **cache** anzulegen, das Erfurt benötigt.
+* Die Ausgabe sollte wie folgt aussehen:
+  ![Ausgabe der Beispielanwendung](https://github.com/AKSW/GitTripleStore/blob/master/wiki/erfurt_testapp.png)
