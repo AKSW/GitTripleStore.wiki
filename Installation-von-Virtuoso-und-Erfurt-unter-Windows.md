@@ -113,7 +113,7 @@ Die Ausgabe sollte wie folgt aussehen:
 * Für Composer muss darin die Datei **composer.json** erstellt werden, in der alle Abhängigkeiten der Anwendung definiert sind.
 * Die Beispielanwendung basiert auf Erfurt und Erfurt wiederum auf dem Zend Framework 1 (ZF1).
 * Normalerweise kann Composer Abhängigkeiten von Bibliotheken zu anderen Komponenten auflösen, allerdings wird Erfurt nicht als Composer-Paket angeboten. Deswegen muss die Abhängigkeit zu ZF1 explizit angegeben werden.
-* In der **composer.json** ist folgende Zeilen kopieren:
+* In der **composer.json** sind folgende Zeilen zu kopieren:
 
 		{
 			"repositories": [
@@ -141,10 +141,10 @@ Die Ausgabe sollte wie folgt aussehen:
 		}
 
 * Weil Erfurt nicht als Composer-Paket verwaltet wird, wird als _type_ _package_ angegeben.
-* Erfurt wird mit Git versioniert. Die benötigten Dateien befinden sich im Repository unter **library/Erfurt**. Composer kann jedoch nicht Unterverzeichnisse klonen (Git Sparse Checkout). GitHub bietet aber auch einen gespiegelten SVN-Zugriff auf das Repository und bei SVN ist es möglich Unterverzeichniss anzugeben. Deswegen wird aus dem SVN-Repository ausgecheckt, auch wenn ein Git Repository vorhanden ist.
-* Für den Checkout mit SVN wird ein Kommandozeilen-SVN-Client benötigt, wie den [SilkSVN Windows Client](https://sliksvn.com/download/). Zum Testen kann in der Konsole `svn --version` ausgeführt werden.
+* Erfurt wird mit Git versioniert. Die benötigten Dateien befinden sich im Repository unter **library/Erfurt**. Composer kann jedoch nicht Unterverzeichnisse klonen (Git Sparse Checkout). GitHub bietet aber auch einen gespiegelten SVN-Zugriff auf das Repository an und bei SVN ist es möglich auch nur Unterverzeichnisse auszuchecken. Deswegen wird aus dem SVN-Repository ausgecheckt, auch wenn ein Git Repository vorhanden ist.
+* Für den Checkout mit SVN wird ein Kommandozeilen-SVN-Client benötigt, wie den [SilkSVN Windows Client](https://sliksvn.com/download/). Ob der Client richtig installiert wurde kann in der Konsole mit dem Befehl `svn --version` geprüft werden.
 * Konsole starten und in das Verzeichnis **erfurt-test** wechseln.
-* Den Befehl `composer install` ausführen. Composer lädt damit alle Abhängikeiten im Unterverzeichnis **vendor** herunter und baut den Autoloader.
+* Den Befehl `composer install` ausführen. Composer lädt damit alle Abhängigkeiten im Unterverzeichnis **vendor** herunter und baut den Autoloader.
 * Die Beispielanwendung besteht nur aus einem Skript **graphs.php** im Verzeichnis **erfurt-test**.
 * Für das automatische Laden aller Abhängigkeiten genügt folgende Zeile in **graphs.php**
 
@@ -170,7 +170,7 @@ Die Ausgabe sollte wie folgt aussehen:
 		$erfurt->authenticate('dba', 'dba');
 		$store = $erfurt->getStore(); // Virtuoso
 
-* Auf dem Store (hier Virtuoso-Store) kann dann mit `getAvailableModels()` die explizit erstellten Graphen abfragen und ausgeben:
+* Auf dem Store (hier Virtuoso-Store) können dann mit `getAvailableModels()` die explizit erstellten Graphen abgefragt und ausgeben werden:
 
 		$graphs = $store->getAvailableModels();
 		echo '<pre>' . var_dump($graphs) . '</pre>';
